@@ -45,7 +45,7 @@ addEventListener('resize',fit);fit();
 const DEFAULT_V='eBpBXN9bhF0';
 const yt=document.getElementById('yt');
 function vid(x){const m=String(x||'').match(/(?:youtu\.be\/|v=|embed\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(x||'')?x:null)}
-function loadVideo(x){const id=vid(x);if(!id)return;yt.src='https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=1&rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&widget_referrer='+encodeURIComponent(location.href.split('?')[0])}
+function loadVideo(x){const id=vid(x);if(!id)return;yt.src='https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1'+(new URLSearchParams(location.search).get('loop')==='1'?'&loop=1&playlist='+id:'')+'&controls=1&rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&widget_referrer='+encodeURIComponent(location.href.split('?')[0])}
 loadVideo(new URLSearchParams(location.search).get('v')||DEFAULT_V);
 function ytCmd(f){yt.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:''}),'*')}
 let vPlaying=true;
