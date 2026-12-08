@@ -17,11 +17,11 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:'Barl
 .bar{margin-top:50px;width:900px;height:12px;background:#e60012}
 .run .bar{animation:p 1s infinite}
 @keyframes p{50%{opacity:.35}}
-#mid{background:#000 url(herorush_poster_bg.jpg) center/100% 100% no-repeat !important;position:absolute;left:1920px;top:0;width:1920px;height:1080px;box-sizing:border-box;border-left:10px solid #e60012;border-right:10px solid #e60012;background:#000}
+#mid{background:#000 url(riftbound_set2_wide.jpg) center/100% 100% no-repeat !important;position:absolute;left:1920px;top:0;width:1920px;height:1080px;box-sizing:border-box;border-left:10px solid #e60012;border-right:10px solid #e60012;background:#000}
 #yt{width:100%;height:100%;border:0;pointer-events:none}
 #foot{position:absolute;left:0;right:0;bottom:0;height:24px;background:#e60012}
 .side{pointer-events:none;overflow:hidden}.side svg{position:absolute;left:0;top:0}
-#l{background:#000 url(herorush_poster_bg.jpg) center/100% 100% no-repeat}#r{background:#000 url(herorush_poster_bg.jpg) center/100% 100% no-repeat}
+#l{background:#000 url(riftbound_set2_wide.jpg) center/100% 100% no-repeat}#r{background:#000 url(riftbound_set2_wide.jpg) center/100% 100% no-repeat}
 </style>
 </head>
 <body>
@@ -42,7 +42,7 @@ function fit(){
 }
 addEventListener('resize',fit);fit();
 // 影片：?v=YouTube連結或ID；按 V 換影片
-const DEFAULT_V='eBpBXN9bhF0';
+const DEFAULT_V='UkhAC0WVdm4';
 const yt=document.getElementById('yt');
 function vid(x){const m=String(x||'').match(/(?:youtu\.be\/|v=|embed\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(x||'')?x:null)}
 function loadVideo(x){const id=vid(x);if(!id)return;yt.src='https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1'+(new URLSearchParams(location.search).get('loop')!=='0'?'&loop=1&playlist='+id:'')+'&controls=1&rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&widget_referrer='+encodeURIComponent(location.href.split('?')[0])}
