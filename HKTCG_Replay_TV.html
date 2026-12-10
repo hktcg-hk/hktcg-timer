@@ -45,7 +45,7 @@ addEventListener('resize',fit);fit();
 const DEFAULT_V='gZ2q0lzXnHE';
 const yt=document.getElementById('yt');
 function vid(x){const m=String(x||'').match(/(?:youtu\.be\/|v=|embed\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(x||'')?x:null)}
-function loadVideo(x){const id=vid(x);if(!id)return;yt.src='https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1'+(new URLSearchParams(location.search).get('loop')!=='0'?'&loop=1&playlist='+id:'')+'&controls=1&rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&widget_referrer='+encodeURIComponent(location.href.split('?')[0])}
+function loadVideo(x){const id=vid(x);if(!id)return;yt.src='https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1'+(new URLSearchParams(location.search).get('loop')==='1'?'&loop=1&playlist='+id:'')+'&vq=hd720&iv_load_policy=3&controls=1&rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&widget_referrer='+encodeURIComponent(location.href.split('?')[0])}
 if(new URLSearchParams(location.search).get('video')==='0')yt.style.display='none';else loadVideo(new URLSearchParams(location.search).get('v')||DEFAULT_V);
 function ytCmd(f){yt.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:''}),'*')}
 let vPlaying=true;
@@ -66,7 +66,7 @@ addEventListener('message',e=>{
     if(typeof d.info.playerState==='number')ytState=d.info.playerState;
     if(typeof d.info.currentTime==='number'&&Math.abs(d.info.currentTime-lastT)>0.5){lastT=d.info.currentTime;lastMove=Date.now()}
   }
-  if(ytState===1)lastOk=Date.now();
+  if(ytState===1){lastOk=Date.now();if(!window._q||Date.now()-window._q>30000){window._q=Date.now();try{yt.contentWindow.postMessage(JSON.stringify({event:'command',func:'setPlaybackQuality',args:['hd720']}),'*')}catch(_){}}}
 });
 yt.addEventListener('load',()=>{ytState=-9;lastOk=lastMove=Date.now();const hello=()=>{try{yt.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(_){}};hello();setTimeout(hello,1500);setTimeout(hello,4000)});
 setInterval(()=>{
