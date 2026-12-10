@@ -55,6 +55,32 @@ addEventListener('keydown',e=>{
   else if(e.key==='v'||e.key==='V'){const u=prompt('貼上 YouTube 連結');if(u)loadVideo(u)}
   else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 });
+// 防黑畫面：監察播放狀態，停咗/播完/出錯就自動重播，卡死就重新載入
+let ytState=-9,lastT=-1,lastMove=Date.now(),lastOk=Date.now(),manualPause=false;
+addEventListener('message',e=>{
+  if(e.source!==yt.contentWindow)return;
+  let d;try{d=JSON.parse(e.data)}catch(_){return}
+  if(d.event==='onStateChange'){ytState=d.info}
+  else if(d.event==='onError'){ytState=-2}
+  else if(d.event==='infoDelivery'&&d.info){
+    if(typeof d.info.playerState==='number')ytState=d.info.playerState;
+    if(typeof d.info.currentTime==='number'&&Math.abs(d.info.currentTime-lastT)>0.5){lastT=d.info.currentTime;lastMove=Date.now()}
+  }
+  if(ytState===1)lastOk=Date.now();
+});
+yt.addEventListener('load',()=>{ytState=-9;lastOk=lastMove=Date.now();const hello=()=>{try{yt.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(_){}};hello();setTimeout(hello,1500);setTimeout(hello,4000)});
+setInterval(()=>{
+  if(yt.style.display==='none')return;
+  if(!vPlaying)return;
+  const now=Date.now();
+  if(ytState===0){try{yt.contentWindow.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[0,true]}),'*')}catch(_){}ytCmd('playVideo');return}
+  if(ytState!==1&&now-lastOk>15000){ytCmd('playVideo')}
+  // 超過60秒未正常播放，或播放中但畫面時間凍結90秒 → 重新載入影片
+  if((ytState!==1&&now-lastOk>60000)||(ytState===1&&now-lastMove>90000)){
+    lastOk=lastMove=now;ytState=-9;
+    const u=new URLSearchParams(location.search);loadVideo(u.get('v')||DEFAULT_V);
+  }
+},5000);
 </script>
 </body>
 </html>
